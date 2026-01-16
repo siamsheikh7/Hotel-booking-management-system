@@ -1,0 +1,8 @@
+@import "tailwindcss";
+.input {
+  @apply w-full px-5 py-3 rounded-xl border border-gray-300 bg-white outline-none focus:border-[#f77105] transition;
+}
+
+.label {
+  @apply block text-sm font-medium text-gray-700 mb-2;
+}
