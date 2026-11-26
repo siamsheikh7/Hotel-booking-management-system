@@ -91,6 +91,10 @@ const offers = [
   },
 ];
 
+
+
+
+
 export default function FeaturedOffers() {
   return (
     <section className="py-24 bg-gray-50">

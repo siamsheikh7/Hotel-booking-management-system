@@ -1,7 +1,9 @@
 import { motion } from "framer-motion";
 import roomBg from '../../assets/hero.jpg';
+import { useNavigate } from "react-router-dom";
 
 export default function RoomsHero() {
+  const navigate = useNavigate();
   return (
     <section className="relative h-[90vh] w-full overflow-hidden flex items-center">
       
@@ -46,7 +48,9 @@ export default function RoomsHero() {
             Check Availability
           </button>
 
-          <button className="px-8 py-3 rounded-full border border-white/70 text-white font-semibold hover:bg-white hover:text-black transition cursor-pointer">
+          <button
+           onClick={() => navigate("/room")}
+           className="px-8 py-3 rounded-full border border-white/70 text-white font-semibold hover:bg-white hover:text-black transition cursor-pointer">
             View All Rooms
           </button>
         </motion.div>

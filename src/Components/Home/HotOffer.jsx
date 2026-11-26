@@ -2,34 +2,16 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import {  Autoplay } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
-
+import { useNavigate } from "react-router-dom";
+import { offers } from "../../Data/HotOfferData";
 import { FaMapMarkerAlt, FaClock } from "react-icons/fa";
 
-import offer1 from "../../assets/offer-2.jpg";
-import offer2 from "../../assets/offer-3.jpg";
-import offer3 from "../../assets/offer-4.jpg";
-import offer4 from "../../assets/offer-5.jpg";
-import offer5 from "../../assets/offer-6.jpg";
-import offer6 from "../../assets/offer-1.jpg";
-import offer7 from "../../assets/offer-7.jpg";
-import offer8 from "../../assets/offer-8.jpg";
-import offer9 from "../../assets/offer-9.jpg";
-import offer10 from "../../assets/offer-10.jpg";
 
-const offers = [
-  { id: 1, title: "Maldives Paradise Tour", location: "Maldives", duration: "3 Days / 2 Nights", price: "$499",old_price: "$799", image: offer1 },
-  { id: 2, title: "Dubai Luxury Escape", location: "Dubai", duration: "4 Days / 3 Nights", price: "$699",old_price: "$1099", image: offer2 },
-  { id: 3, title: "Thailand Beach Holiday", location: "Thailand", duration: "5 Days / 4 Nights", price: "$599",old_price: "$899", image: offer3 },
-  { id: 4, title: "Swiss Mountain Trip", location: "Switzerland", duration: "6 Days / 5 Nights", price: "$899",old_price: "$1199", image: offer4 },
-  { id: 5, title: "Bali Romantic Tour", location: "Bali", duration: "4 Days / 3 Nights", price: "$549",old_price: "$999", image: offer5 },
-  { id: 6, title: "Paris City Break", location: "France", duration: "3 Days / 2 Nights", price: "$649",old_price: "$1090", image: offer6 },
-  { id: 7, title: "Singapore Explorer", location: "Singapore", duration: "4 Days / 3 Nights", price: "$579",old_price: "$1399", image: offer7 },
-  { id: 8, title: "Italy Culture Tour", location: "Italy", duration: "6 Days / 5 Nights", price: "$799",old_price: "$1199", image: offer8 },
-  { id: 9, title: "Japan Cherry Blossom", location: "Japan", duration: "5 Days / 4 Nights", price: "$899",old_price: "1199", image: offer9 },
-  { id: 10, title: "Turkey Heritage Tour", location: "Turkey", duration: "4 Days / 3 Nights", price: "$529",old_price: "$1599", image: offer10 },
-];
+
+
 
 export default function HotOffers() {
+  const navigate = useNavigate();
   return (
     <section className="py-2 bg-gray-50">
       <div className="max-w-7xl mx-auto px-6 md:px-15">
@@ -105,9 +87,13 @@ export default function HotOffers() {
                         )}
                       </span>
                     </span>
-                    <button className="text-sm px-4 py-2 rounded-full border border-[#f77105] text-[#f77105] hover:bg-[#f77105] hover:text-white transition cursor-pointer">
+                    <button
+                     onClick={() => navigate(`/offer/${offer.id}`)}
+                      className="text-sm px-4 py-2 rounded-full border border-[#f77105] text-[#f77105] hover:bg-[#f77105] hover:text-white transition cursor-pointer"
+                     >
                       View Details
                     </button>
+
                   </div>
                 </div>
 

@@ -1,81 +1,14 @@
 import { useState } from "react";
 import { FaUserFriends, FaBed, FaRulerCombined } from "react-icons/fa";
-import room1 from '../../assets/room/room-1.jpg';
-import room2 from '../../assets/room/room-2.jpg';
-import room3 from '../../assets/room/room-3.jpg';
-import room4 from '../../assets/room/room-4.jpg';
-import room5 from '../../assets/room/room-5.jpg';
-import room6 from '../../assets/room/room-6.jpg';
+import { Link } from "react-router-dom";
+import { roomsData } from "../../Data/RoomData";
+import { useNavigate } from "react-router-dom";
 
-
-
-
-
-const roomsData = [
-  {
-    id: 1,
-    title: "Deluxe Ocean View",
-    type: "Deluxe",
-    price: 180,
-    guests: 2,
-    beds: 1,
-    size: "35m²",
-    image: room1,
-  },
-  {
-    id: 2,
-    title: "Family Suite",
-    type: "Family",
-    price: 260,
-    guests: 4,
-    beds: 2,
-    size: "55m²",
-    image: room2,
-  },
-  {
-    id: 3,
-    title: "Luxury King Suite",
-    type: "Suite",
-    price: 320,
-    guests: 2,
-    beds: 1,
-    size: "60m²",
-    image: room3,
-  },
-  {
-    id: 4,
-    title: "Standard Comfort Room",
-    type: "Standard",
-    price: 120,
-    guests: 2,
-    beds: 1,
-    size: "28m²",
-    image: room4,
-  },
-  {
-    id: 5,
-    title: "Premium Deluxe Room",
-    type: "Deluxe",
-    price: 210,
-    guests: 2,
-    beds: 1,
-    size: "40m²",
-    image: room5,
-  },
-  {
-    id: 6,
-    title: "Executive Suite",
-    type: "Suite",
-    price: 380,
-    guests: 3,
-    beds: 2,
-    size: "70m²",
-    image: room6,
-  },
-];
 
 export default function RoomsSection() {
   const [filter, setFilter] = useState("All");
+  const navigate = useNavigate();
+
 
   const filteredRooms =
     filter === "All"
@@ -132,9 +65,11 @@ export default function RoomsSection() {
 
               {/* Content */}
               <div className="p-6">
-                <h3 className="text-xl font-semibold text-gray-900">
-                  {room.title}
+                <Link to={`/rooms/${room.slug}`}>
+                <h3 className="text-xl font-semibold text-gray-900 hover:text-[#f77105] transition cursor-pointer">
+                 {room.title}
                 </h3>
+                </Link>
 
                 <div className="flex items-center gap-4 text-sm text-gray-500 mt-3">
                   <span className="flex items-center gap-1">
@@ -154,7 +89,17 @@ export default function RoomsSection() {
                     <span className="text-sm text-gray-500"> / night</span>
                   </span>
 
-                  <button className="px-5 py-2 rounded-full bg-black text-white hover:bg-[#f77105] transition cursor-pointer">
+                  <button
+                    onClick={() =>
+                     navigate("/booking", {
+                     state: {
+                      room,
+                      },
+                     })
+                    }
+
+                  
+                  className="px-5 py-2 rounded-full bg-black text-white hover:bg-[#f77105] transition cursor-pointer">
                     Book Now
                   </button>
                 </div>
@@ -163,9 +108,11 @@ export default function RoomsSection() {
           ))}
         </div>
         <div>
-            <button className="mt-12 px-8 py-3 rounded-full bg-[#f77105] text-white font-semibold hover:bg-orange-600 transition mx-auto block cursor-pointer
-            ">
-              View All Rooms
+            <button
+            onClick={() => navigate("/room")}
+             className="mt-12 px-8 py-3 rounded-full bg-[#f77105] text-white font-semibold hover:bg-orange-600 transition mx-auto block cursor-pointer"
+            >
+            View All Rooms
             </button>
         </div>
 

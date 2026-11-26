@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import heroImg from "../../assets/hero.jpg"; 
+import { NavLink } from "react-router-dom";
 
 export default function Hero() {
   return (
@@ -45,12 +46,18 @@ export default function Hero() {
           transition={{ duration: 1 }}
           className="mt-8 flex justify-center gap-5 flex-wrap"
         >
-          <button className="bg-[#f77105] px-8 py-3 rounded-full font-medium hover:bg-black transition cursor-pointer">
+          <NavLink
+           to="/rooms"
+           className="px-6 py-3 bg-[#f77105] text-white rounded-full hover:bg-orange-600 transition"
+           >
             Explore Rooms
-          </button>
-          <button className="border border-white px-8 py-3 rounded-full font-medium hover:bg-white hover:text-black transition cursor-pointer">
+          </NavLink>
+          <NavLink
+            to="/contact"
+            className="border border-white px-8 py-3 rounded-full font-medium hover:bg-white hover:text-black transition cursor-pointer"
+          >
             Contact Us
-          </button>
+          </NavLink>
         </motion.div>
 
         {/* Check Availability */}
